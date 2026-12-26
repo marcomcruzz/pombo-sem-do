@@ -49,6 +49,17 @@ Depois da fase 9, os cenários recomeçam com metas maiores e chefões mais fort
 | Coruja | 150 | 4 segundos |
 | Gato de rua | 75 | 3 segundos |
 
+## Módulo Fuga
+
+O Barão Biruta caça pombos de avião. O pombo voa sozinho para a frente, e você desvia até o fim de cada um dos 9 cenários. Uma abertura animada apresenta o vilão (dá para pular).
+
+- **Obstáculo:** bater reduz a velocidade e o avião se aproxima.
+- **Armadilhas:** redes e gaiolas prendem o pombo e atrasam ainda mais.
+- **Turbo:** 10 desvios seguidos sem bater soltam um "PUM!", que acelera o pombo e atravessa obstáculos.
+- **Fim de jogo:** quando a distância do avião chega a zero.
+
+Cada cenário concluído libera o próximo, com mais velocidade, obstáculos e redes.
+
 ## Como rodar
 
 Abra o `index.html` no navegador. O jogo inteiro está nesse arquivo, sem dependências para instalar. A fonte das letras vem do Google Fonts.
