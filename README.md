@@ -12,10 +12,15 @@ Funciona no navegador, no computador e no celular, sem instalar nada.
 |---|---|---|
 | Voar | Setas ou WASD | Direcional na tela |
 | Soltar | Espaço | Botão "Soltar" |
+| Especial | E ou X | Botão "Especial" |
 | Pausar | P ou Esc | Botão "Pausa" |
 | Som | M | Botão "Som" |
 
 Pipoca e pizza na calçada recarregam a munição. Acertos seguidos aumentam o combo até x5.
+
+## Especial
+
+Cada acerto enche a barra de especial. Quando ela chega a 100%, você pode soltar uma rajada em todas as direções. A rajada não gasta munição, não quebra o combo e atravessa guarda-chuvas. Os acertos dela não multiplicam pelo combo nem recarregam a barra.
 
 ## Fases
 
