@@ -2,13 +2,14 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Pombo sem dó</title>
 <meta name="claude:search" content="Jogo arcade em pixel art no estilo 16 bits. O jogador controla um pombo que voa sobre uma cidade e faz cocô em pedestres e carros para somar pontos e passar de fase por nove cenários, fugindo de gavião, coruja e gato, com um chefão diferente a cada três. Funciona no teclado e no toque. Pigeon poop arcade game, side-scroller, retro.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fff6e0;--deep:#2a1b4a;--hot:#ff5a4e;--sun:#ffd447}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--deep);color:var(--ink);font:500 17px/1.35 "Pixelify Sans",ui-monospace,monospace;overflow:hidden;display:flex;flex-direction:column;height:100dvh;user-select:none;-webkit-user-select:none;touch-action:none}
+*{box-sizing:border-box;min-width:0;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#panel,#panel *{touch-action:pan-y}
+html,body{height:100%;overscroll-behavior:none}html{overflow:hidden}
+body{position:fixed;inset:0 0 auto;margin:0;background:var(--deep);color:var(--ink);font:500 17px/1.35 "Pixelify Sans",ui-monospace,monospace;overflow:hidden;display:flex;flex-direction:column;height:100dvh;user-select:none;-webkit-user-select:none;touch-action:none}
 #stage{position:relative;flex:1;min-height:0;overflow:hidden}
 canvas{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 #hud{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 12px;text-shadow:2px 2px 0 var(--deep);pointer-events:none;font-size:20px}
@@ -530,6 +531,14 @@ st.addEventListener('pointerdown',e=>{sid=e.pointerId;st.setPointerCapture(sid);
 for(const n of['pointerup','pointercancel'])st.addEventListener(n,e=>{if(e.pointerId===sid){sid=null;stick.x=stick.y=0;$('knob').style.transform=''}});
 const dr=$('drop');dr.addEventListener('pointerdown',e=>{e.preventDefault();holdDrop=true});for(const n of['pointerup','pointercancel','pointerleave'])dr.addEventListener(n,()=>holdDrop=false);
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();special()});
+// iPhone: impede zoom por pinça, toque duplo e lupa do toque longo
+const no=e=>{if(e.cancelable)e.preventDefault()},hard={passive:false};
+for(const n of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,no,hard);
+document.addEventListener('touchstart',e=>{const b=e.target.closest?.('#tools button,#panel');if(!b||e.touches.length>1&&mode!=='play')no(e)},hard);
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||!e.target.closest?.('#panel'))no(e)},hard);
+let lastTap=0;document.addEventListener('touchend',e=>{const t=e.timeStamp;if(t-lastTap<350&&!e.target.closest?.('button'))no(e);lastTap=t},hard);
+const vp=document.querySelector('meta[name=viewport]'),vv=window.visualViewport;
+vv?.addEventListener('resize',()=>{if(vv.scale>1.01){const c=vp.content;vp.content='width=device-width,initial-scale=1';requestAnimationFrame(()=>{vp.content=c;scrollTo(0,0)})}});
 addEventListener('contextmenu',e=>e.preventDefault());
 function size(){const b=$('stage').getBoundingClientRect();if(!b.height)return;W=clamp(Math.round(H*b.width/b.height),170,520);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;if(S)draw()}}
 size();reset();const ro=new ResizeObserver(size);ro.observe($('stage'));
