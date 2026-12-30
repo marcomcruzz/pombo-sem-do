@@ -58,7 +58,7 @@ O Barão Biruta caça pombos de avião. O pombo voa sozinho para a frente, e voc
 - **Turbo:** 10 desvios seguidos sem bater soltam um "PUM!", que acelera o pombo e atravessa obstáculos.
 - **Fim de jogo:** quando a distância do avião chega a zero.
 
-Cada cenário concluído libera o próximo, com mais velocidade, obstáculos e redes.
+Cada cenário concluído libera o próximo. A dificuldade sobe aos poucos, e a sequência de desvios continua valendo de um cenário para o outro.
 
 ## Como rodar
 
